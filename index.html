@@ -52,7 +52,14 @@
         <input type="text" class="input-solid" id="reg-last" autocomplete="family-name">
         <label class="form-label" for="reg-phone">📞 מספר טלפון</label>
         <input type="tel" class="input-solid" id="reg-phone" dir="ltr" autocomplete="tel" placeholder="05X-XXXXXXX">
-        <label class="check-row"><input type="checkbox" id="reg-license"> יש לי רישיון נהיגה מתאים</label>
+      </div>
+      <div class="form-card license-card">
+        <label class="form-label">🛞 רישיון נהיגה</label>
+        <div class="license-choice" id="reg-license" role="radiogroup" aria-label="רישיון נהיגה">
+          <button type="button" class="license-opt" role="radio" aria-checked="false" data-lic="yes">✅ יש לי רישיון נהיגה מתאים</button>
+          <button type="button" class="license-opt" role="radio" aria-checked="false" data-lic="no">🚫 אין לי רישיון נהיגה מתאים</button>
+        </div>
+        <span class="sub-note" id="reg-license-note"></span>
       </div>
       <button class="cta-submit" id="reg-submit">סיום הרשמה</button>
       <div class="form-error" id="reg-error"></div>
@@ -163,6 +170,16 @@
         <div class="action-row" style="justify-content: center; margin-top: 6px;" id="pf-roles"></div>
       </div>
 
+<div class="form-card license-card">
+        <label class="form-label">🛞 רישיון נהיגה</label>
+        <div class="license-choice" id="pf-license" role="radiogroup" aria-label="רישיון נהיגה">
+          <button type="button" class="license-opt" role="radio" aria-checked="false" data-lic="yes">✅ יש לי רישיון נהיגה מתאים</button>
+          <button type="button" class="license-opt" role="radio" aria-checked="false" data-lic="no">🚫 אין לי רישיון נהיגה מתאים</button>
+        </div>
+        <span class="sub-note" id="pf-license-note"></span>
+        <label class="check-row hidden" id="pf-notify-row"><input type="checkbox" id="pf-notify"> קבלת עדכונים על נסיעות שמחפשות נהג</label>
+      </div>
+
       <div class="form-card">
         <label class="form-label">👤 פרטים אישיים</label>
         <div class="two-col">
@@ -171,8 +188,6 @@
         </div>
         <input type="tel" class="input-solid" id="pf-phone" dir="ltr" aria-label="טלפון">
         <span class="sub-note">🔒 המספר אינו מוצג לאחרים – מופעל רק בלחיצה על כפתור 📞</span>
-        <label class="check-row"><input type="checkbox" id="pf-license"> יש לי רישיון נהיגה מתאים</label>
-        <label class="check-row"><input type="checkbox" id="pf-notify"> קבלת עדכונים על נסיעות שמחפשות נהג</label>
         <button class="cta-submit" id="pf-save">✓ שמור שינויים</button>
         <div class="form-error" id="pf-error"></div>
       </div>

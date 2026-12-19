@@ -909,3 +909,26 @@ body {
 .date-time-row:has(.input-inline) { flex-wrap: wrap; gap: 8px; }
 .input-inline { max-width: 150px; }
 .screen > * { flex-shrink: 0; }
+
+/* בחירת רישיון נהיגה – יש / אין */
+.license-card { border-right: 4px solid var(--accent-cyan); }
+.license-choice { display: flex; flex-direction: column; gap: 8px; }
+.license-opt {
+  background-color: var(--bg-input);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: var(--text-white);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+  padding: 13px 14px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--card-hard-shadow);
+}
+.license-opt.active {
+  border-color: transparent;
+  background: var(--grad-primary);
+  color: #fff;
+}
+#pf-notify-row { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--divider-line); }
