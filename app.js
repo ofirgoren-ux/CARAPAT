@@ -244,12 +244,24 @@ $('pf-license').addEventListener('click', async (e) => {
   if (has === !!state.me.is_driver) return;
   const me = state.me;
   try {
+    // נהג חדש מקבל עדכונים על נסיעות שמחפשות נהג כברירת מחדל
     await rpc('update_my_profile', { p_first: me.first_name, p_last: me.last_name, p_phone: me.phone,
-                                     p_has_license: has, p_notify: me.notify_driver_needed !== false });
+                                     p_has_license: has, p_notify: has ? true : me.notify_driver_needed !== false });
     await loadAll();
     renderProfile();
     toast(has ? 'סומנת כנהג מורשה ✓' : 'הסימון כנהג מורשה הוסר');
   } catch (err) { toast(errText(err)); }
+});
+
+// עדכונים על נסיעות שמחפשות נהג – מוצג רק לנהג מורשה, ונשמר מיד
+$('pf-notify').addEventListener('change', async () => {
+  const me = state.me, on = $('pf-notify').checked;
+  try {
+    await rpc('update_my_profile', { p_first: me.first_name, p_last: me.last_name, p_phone: me.phone,
+                                     p_has_license: !!me.is_driver, p_notify: on });
+    await loadAll();
+    toast(on ? 'תקבל עדכונים על נסיעות שמחפשות נהג' : 'לא תקבל עדכונים על נסיעות שמחפשות נהג');
+  } catch (err) { $('pf-notify').checked = !on; toast(errText(err)); }
 });
 
 async function afterLogin() {
@@ -725,6 +737,7 @@ function renderProfile() {
   $('pf-phone').value = me.phone || '';
   setLicense('pf', !!me.is_driver);
   $('pf-notify').checked = me.notify_driver_needed !== false;
+  $('pf-notify-row').classList.toggle('hidden', !me.is_driver);
   $('pf-error').textContent = '';
   $('pf-vehicle').innerHTML = `<span>חניה: <strong>${esc(v.parking_location || '')}</strong></span><span>דלק: <strong>${esc(v.fuel_level || '')}</strong></span>` +
     (v.has_open_issue ? '<span class="issue-flag">⚠️ יש תקלה פתוחה</span>' : '');
@@ -764,7 +777,7 @@ $('pf-save').addEventListener('click', async () => {
   try {
     await rpc('update_my_profile', {
       p_first: $('pf-first').value, p_last: $('pf-last').value, p_phone: $('pf-phone').value,
-      p_has_license: !!state.me.is_driver, p_notify: $('pf-notify').checked,
+      p_has_license: !!state.me.is_driver, p_notify: state.me.notify_driver_needed !== false,
     });
     await loadAll();
     renderProfile();

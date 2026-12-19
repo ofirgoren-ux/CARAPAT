@@ -931,3 +931,4 @@ body {
   background: var(--grad-primary);
   color: #fff;
 }
+#pf-notify-row { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--divider-line); }
