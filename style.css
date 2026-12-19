@@ -932,3 +932,32 @@ body {
   color: #fff;
 }
 #pf-notify-row { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--divider-line); }
+
+/* סמל האפליקציה */
+img.logo-mark { object-fit: cover; padding: 0; }
+
+/* הנחיה למשתמשי אייפון: הוספה למסך הבית */
+.ios-install {
+  position: relative;
+  width: 100%;
+  text-align: right;
+  background-color: var(--bg-card);
+  border-right: 4px solid var(--accent-cyan);
+  border-radius: 10px;
+  padding: 14px 16px 12px;
+  box-shadow: 0 5px 0 var(--card-hard-shadow);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ios-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; padding-left: 26px; }
+.ios-title img { width: 28px; height: 28px; border-radius: 7px; }
+.ios-steps { margin: 0; padding-right: 20px; font-size: 13px; line-height: 1.7; }
+.ios-share {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 5px;
+  background: var(--bg-input); color: #3B9EFF; font-size: 13px; vertical-align: middle;
+}
+.ios-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+.ios-close {
+  position: absolute; top: 8px; left: 8px;
+  background: none; border: none; color: var(--text-muted); font-size: 15px; cursor: pointer; padding: 4px 8px;
+}
