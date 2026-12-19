@@ -813,7 +813,44 @@ function renderAll() {
   if ($('schedule-screen').classList.contains('active')) renderSchedule();
 }
 
+// ---------------------------------------------------------------------
+// התקנה למסך הבית
+// ---------------------------------------------------------------------
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+function isIOS() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function isInstalled() {
+  return window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+}
+function iosHintDismissed() { try { return localStorage.getItem('ios_hint_dismissed') === '1'; } catch (_) { return false; } }
+
+function renderIOSInstall() {
+  const show = isIOS() && !isInstalled() && !iosHintDismissed();
+  document.querySelectorAll('[data-ios-install]').forEach((el) => {
+    el.classList.toggle('hidden', !show);
+    if (!show) return;
+    el.innerHTML = `
+      <button class="ios-close" data-ios-close aria-label="סגירה">✕</button>
+      <div class="ios-title"><img src="icons/icon-192.png" alt=""> הוסיפו את "רכב ענפי" למסך הבית</div>
+      <ol class="ios-steps">
+        <li>לוחצים על כפתור השיתוף <span class="ios-share">⬆︎</span> בתחתית או בראש הדפדפן</li>
+        <li>גוללים ובוחרים <strong>"הוסף למסך הבית"</strong></li>
+        <li>לוחצים <strong>"הוסף"</strong>, ופותחים את האפליקציה מהסמל החדש</li>
+      </ol>
+      <div class="ios-note">רק כך אפשר לקבל התראות באייפון. אחרי ההוספה נכנסים מהסמל ומתחברים פעם אחת עם המייל.</div>`;
+  });
+}
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-ios-close]')) return;
+  try { localStorage.setItem('ios_hint_dismissed', '1'); } catch (_) { /* לא קריטי */ }
+  renderIOSInstall();
+});
+
 (async function init() {
+  renderIOSInstall();
   if (SUPABASE_URL.includes('YOUR_PROJECT_ID') && !window.__CARAPAT_CLIENT__) {
     $('loading-screen').querySelector('.sub-note').textContent =
       'האפליקציה עדיין לא מחוברת לבסיס הנתונים. יש להשלים את ההגדרות בקובץ config.js (ראו docs/SETUP.md).';
